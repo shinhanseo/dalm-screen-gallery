@@ -3,30 +3,59 @@
 *{box-sizing:border-box}body{margin:0;background:#faf9f4;color:#1c2722;font:16px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;border:none;padding:0;background:none}header,main,footer{width:min(88%,1280px);margin:auto}header,footer,.row,nav,.controls{display:flex;align-items:center;justify-content:space-between}header{height:85px}b{letter-spacing:.23em;font-size:21px}header a{font-size:14px}header a span{margin-left:12px}section{display:flex;align-items:center;justify-content:space-between;min-height:620px;height:min(51vw,735px);padding:0 7%;border-radius:32px;background:radial-gradient(ellipse at 94% 12%,#acc6d4,transparent 56%),linear-gradient(145deg,#f4f1e6 22%,#dce3d6 68%,#acbcae);overflow:hidden}small{font:600 11px sans-serif;letter-spacing:.19em;color:#53685c}h1{font:500 clamp(36px,3.65vw,56px)/1.34 'AppleMyungjo','Nanum Myeongjo',serif;letter-spacing:-.06em;margin:28px 0 20px}p{font-size:16px;line-height:1.8;color:#515d55;margin:0}.cta{display:inline-flex;align-items:center;gap:30px;border-radius:40px;background:#20382e;color:white;padding:16px 25px;font-size:14px;margin-top:36px}.pair{display:flex;width:51%;gap:6%;transform:translateY(-4%)}.pair button{width:47%}.pair button+button{transform:translateY(10%)}img{width:100%;display:block;border-radius:inherit}.pair img{border:5px solid #18201e;border-radius:16% / 7.6%;box-shadow:0 25px 40px #162f2833,0 3px 6px #18201e44}button img{transition:transform .3s}button:hover img{transform:translateY(-4px)}.row{margin:90px 0 36px}h2{font-size:32px;letter-spacing:-.05em;margin:0}sup{font-size:14px;color:#728574;margin-left:9px}nav{gap:5px}nav button{font-size:14px;padding:10px 17px;border-radius:30px;color:#5d685f}nav .on{color:white;background:#20382e}article{display:grid;grid-template-columns:repeat(4,1fr);gap:45px 22px}article button{text-align:left;font-weight:600}article div{background:#eeece5;padding:10%;border-radius:22px;margin-bottom:17px}article img{border-radius:14% / 6.5%;box-shadow:0 10px 24px #302c221c;aspect-ratio:1284/2778}article small{margin-right:12px}footer{margin:80px auto 0;padding:30px 0;border-top:1px solid #ddd;font-size:13px}dialog{background:none;color:white;border:0;padding:0;width:min(85vw,37vh);overflow:visible}dialog::backdrop{background:#111b18ec}body:has(dialog[open]){overflow:hidden}dialog img{border-radius:12% / 5.5%}.controls{margin-top:10px;font-size:14px}.controls button,#closeBtn{font-size:25px;width:42px;height:42px}#closeBtn{position:fixed;right:10px;top:6px}
 @media(max-width:950px){section{min-height:480px;padding:0 5%}article{grid-template-columns:repeat(3,1fr)}.row{align-items:start;flex-direction:column;gap:22px}p{font-size:14px}}
 @media(max-width:740px){header,main,footer{width:92%}header{height:66px;padding:0 6px}section{flex-direction:column;height:auto;text-align:center;padding:40px 0 13%;gap:36px;border-radius:22px}h1{margin:14px 0;font-size:34px}.cta{margin-top:20px;padding:12px 20px}.pair{width:min(83%,390px);transform:none}.pair img{border-width:3px}.row{margin:55px 0 20px}h2{font-size:25px}nav{width:100%;gap:0}nav button{font-size:13px;padding:9px 2.3vw}article{grid-template-columns:repeat(2,1fr);gap:28px 10px}article button{font-size:13px}article div{border-radius:14px;padding:7%;margin-bottom:12px}article small{margin-right:6px;font-size:10px}}
-</style>
+
+nav{flex-wrap:wrap;justify-content:flex-start}
+article div{position:relative}
+em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 14px sans-serif;color:white;background:#132620df;padding:12px 17px;border-radius:30px;white-space:nowrap;pointer-events:none}
+dialog video{width:100%;border-radius:8% / 4%;vertical-align:top}
+dialog{width:min(85vw,36dvh)}
+.controls span{text-align:center}
+#gallery{scroll-margin-top:15px}
+@media(max-width:740px){nav button{font-size:13px;padding:10px 12px}nav{gap:3px}article small{display:block;margin-bottom:5px}}
+dialog [hidden]{display:none!important}</style>
 <header><b>DALM</b><a href="#gallery">화면 모아보기 <span>↓</span></a></header>
-<main><section><div><small>DALM &nbsp; / &nbsp; PHOTO JOURNAL</small><h1>하루 한 장,<br>닮은 순간을 만나요.</h1><p>오늘의 사진을 남기면, 닮은 장면을 찾고<br>그 순간을 담은 사람과 엽서를 주고받아요.</p><button class="cta" onclick="show(1)">첫 화면부터 보기 <span>↗</span></button></div><div class="pair"><button onclick="show(0)"><img src="images/1.jpg" alt="오늘의 순간"></button><button onclick="show(5)"><img src="images/6.jpg" alt="탐색 상세"></button></div></section>
-<div class="row" id="gallery"><h2>화면 모아보기<sup></sup></h2><nav></nav></div><article></article></main><footer><b>DALM</b><a href="#">맨 위로 ↑</a></footer>
-<dialog><button id="closeBtn" aria-label="닫기">×</button><img><div class="controls"><button aria-label="이전" onclick="step(-1)">←</button><span></span><button aria-label="다음" onclick="step(1)">→</button></div></dialog>
+<main><section><div><small>DALM &nbsp; / &nbsp; PHOTO JOURNAL</small><h1>하루 한 장,<br>닮은 순간을 만나요.</h1><p>오늘의 사진을 남기면, 닮은 장면을 찾고<br>그 순간을 담은 사람과 엽서를 주고받아요.</p><button class="cta" onclick="show(17)">첫 화면부터 보기 <span>↗</span></button></div><div class="pair"><button onclick="show(0)"><img src="images/1.jpg" alt="오늘의 순간"></button><button onclick="show(5)"><img src="images/6.jpg" alt="탐색 상세"></button></div></section>
+<div class="row" id="gallery"><h2>화면 모아보기<sup></sup></h2><nav></nav></div><article></article></main><p style="font-size:13px;margin:42px 6% 0">매칭과 엽서 시연에는 예시 데이터를 사용했어요.</p><footer><b>DALM</b><a href="#">맨 위로 ↑</a></footer>
+<dialog><button id="closeBtn" aria-label="닫기">×</button><img><video hidden controls playsinline muted></video><div class="controls"><button aria-label="이전" onclick="step(-1)">←</button><span></span><button aria-label="다음" onclick="step(1)">→</button></div></dialog>
 <script>
-const titles='오늘의 순간|기록 전 홈|장면 분석|기록 완료|탐색 목록|물빛에 비친 파라솔|쪽빛 하늘과 대숲|순간들|닮은 순간 발견|알림|엽서함|주고받은 엽서|엽서 열기|마이페이지|기록 달력|자주 담은 장면|시간과 요일'.split('|')
-const groups=[[1,2,3,0],[4,5,6,7,8],[9,10,11,12],[13,14,15,16]]
+const titles='오늘의 순간|기록 전 홈|장면 분석|기록 완료|탐색 목록|물빛에 비친 파라솔|쪽빛 하늘과 대숲|순간들|닮은 순간 발견|알림|엽서함|주고받은 엽서|엽서 열기|마이페이지|기록 달력|자주 담은 장면|시간과 요일|하루 한 장|7일간의 탐색|익명 엽서|로그인|매칭 성공|사진이 닮은 이유|새 엽서 도착|엽서 쓰기|지난 순간까지 보기|매칭 결과 보기|엽서함에서 작성까지|온보딩 둘러보기'.split('|')
+const groups=[[17,18,19,28,20],[1,2,3,0],[4,5,6,7,25,21,26,22,8],[9,23,10,11,12,24,27],[13,14,15,16]]
 groups.unshift(groups.flat())
+const clips={26:'match',27:'mail',28:'start'}
+const photo=i=>'images/'+({26:22,27:24,28:18}[i]||i+1)+'.jpg'
+groups.push([28,26,27])
 const $=s=>document.querySelector(s),d=$('dialog')
 let list,index,x
 function render(k){
 list=groups[k]
 $('sup').textContent=list.length
-$('nav').innerHTML=['전체','기록','탐색과 발견','엽서','월별 회고'].map((t,i)=>'<button aria-pressed="'+(i===k)+'" class="'+(i===k?'on':'')+'" onclick="render('+i+')">'+t+'</button>').join('')
-$('article').innerHTML=list.map(i=>'<button onclick="show('+i+',true)"><div><img loading="lazy" src="images/'+(i+1)+'.jpg" alt=""></div><small>'+String(groups[0].indexOf(i)+1).padStart(2,'0')+'</small>'+titles[i]+'</button>').join('')
+$('nav').innerHTML=['전체','시작하기','기록','탐색과 발견','엽서','월별 회고','영상'].map((t,i)=>'<button aria-pressed="'+(i===k)+'" class="'+(i===k?'on':'')+'" onclick="render('+i+')">'+t+'</button>').join('')
+$('article').innerHTML=list.map(i=>'<button onclick="show('+i+',true)"><div><img loading="lazy" src="'+photo(i)+'" alt="">'+(clips[i]?'<em>▶ 영상</em>':'')+'</div><small>'+String(groups[0].indexOf(i)+1).padStart(2,'0')+'</small>'+titles[i]+'</button>').join('')
 }
 let slides
 function show(i,filtered){slides=filtered?list:groups[0];index=slides.indexOf(i);step(0);d.showModal()}
-function step(n){index=(index+n+slides.length)%slides.length;let i=slides[index];$('dialog img').src='images/'+(i+1)+'.jpg';$('dialog img').alt=titles[i];$('.controls span').textContent=titles[i]+' · '+(index+1)+' / '+slides.length}
+const video=$('video'),img=$('dialog img')
+d.onclose=()=>video.pause()
+function step(n){
+ index=(index+n+slides.length)%slides.length
+ const i=slides[index]
+ video.pause()
+ video.hidden=!clips[i]
+ img.hidden=!!clips[i]
+ if(clips[i]){
+   video.poster=photo(i)
+   video.src='images/'+clips[i]+'.mp4'
+   video.play().catch(()=>{})
+ }else{
+   img.src=photo(i)
+   img.alt=titles[i]
+ }
+ $('.controls span').textContent=titles[i]+' · '+(index+1)+' / '+slides.length
+}
 $('#closeBtn').onclick=()=>d.close()
 d.onclick=e=>{if(e.target===d)d.close()}
-d.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key))step(e.key==='ArrowRight'?1:-1)}
+d.onkeydown=e=>{if(e.target===video)return;if(['ArrowRight','ArrowLeft'].includes(e.key))step(e.key==='ArrowRight'?1:-1)}
 d.ontouchstart=e=>x=e.touches[0].clientX
-d.ontouchend=e=>{let a=x-e.changedTouches[0].clientX;if(Math.abs(a)>45)step(Math.sign(a))}
+d.ontouchend=e=>{if(e.target===video)return;let a=x-e.changedTouches[0].clientX;if(Math.abs(a)>45)step(Math.sign(a))}
 render(0)
 </script></html>
